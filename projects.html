@@ -32,26 +32,47 @@
 <div class="page-head"><div class="container">
   <h1>Projects</h1>
 </div></div>
-<!-- DISCOVERY PROJECT FEATURE: uncomment and fill in before the Discovery Project Showcase
+
 <section id="discovery" class="alt">
   <div class="container prose">
-    <span class="eyebrow">Aug 2026 &ndash; Present</span>
-    <h2>Discovery Project: <span class="todo">[title]</span></h2>
+    <span class="eyebrow">Sep 2026 &ndash; Present</span>
+    <h2>Discovery Project: Predictive Maintenance Test Bench</h2>
     <figure>
-      <img src="assets/img/discovery-placeholder.svg" alt="Placeholder for Discovery Project photo">
-      <figcaption>Replace with a photo or video you took of your project.</figcaption>
+      <img src="assets/img/discovery-project.jpeg" alt="Breadboard layout for my discovery project, including power delivery, motor control, and sensor feedback.">
+      <figcaption>Breadboard layout for my discovery project, including dual-rail power delivery, L293D motor control, and thermistor sensor feedback.</figcaption>
     </figure>
-    <h3>The Problem</h3>
-    <p class="todo-block">What question or need did you set out to explore, and why does it matter to you?</p>
-    <h3>The Process</h3>
-    <p class="todo-block">What did you research, build, or test? What tools did you use, and what changed along the way?</p>
-    <h3>The Outcome</h3>
-    <p class="todo-block">What did you produce or find? Include data, a demo, or a photo.</p>
-    <h3>What I Learned &amp; What's Next</h3>
-    <p class="todo-block">How did this shape your interests or ECE roadmap? What would you do next? (Total feature: 400+ words.)</p>
+
+    <h3>The Problem &amp; Discovery Project Idea</h3>
+    <p>      Industrial motors rarely fail without warning; mechanical wear like bearing seizures and shaft overload generate thermal signatures for a long time before catastrophic breakdown. Inspired by work I did using simulated Turbofan Engine sensor data to predict failure hundreds of cycles before it happened, I wanted to create a testbench to collect similar data from smaller scale DC motors using arduino. For my Discovery Project, I set out to build a low-cost, Hardware-in-the-Loop (HIL) predictive maintenance test bench using an Arduino Mega 2560, a DC motor, and a thermistor. The initial pitch was to physically simulate mechanical degradation on a tabletop rig and stream live temperature telemetry over serial, creating a repeatable hardware platform capable of feeding real sensor data into future anomaly-detection software.
+    </p>
+
+    <h3>Project Progress &amp; The Process</h3>
+    <p>      Over the semester, I moved from initial circuit planning to a fully validated, real-time thermal monitoring rig. I designed a dual-rail breadboard layout to isolate 9V motor power from 5V logic and sensing, interfacing the DC motor through an L293D H-bridge driver. To measure heat directly at the load, I taped an NTC thermistor to the motor casing and wired it into a 10kΩ voltage divider feeding analog pin. On the software side, I wrote Arduino C++ firmware to hold the motor at a constant PWM duty cycle (200/255), sample the 10-bit ADC at 10 Hz, and transmit readings at 9600 baud to the Arduino Serial Plotter. As the build progressed, I intentionally narrowed the scope and added a physical kill switch on Pin 4 using the Mega's internal resistor so the motor can be toggled safely while powered.
+    </p>
+
+    <h3>Project Successes, Failures &amp; Outcome</h3>
+    <p>Getting the test bench to run reliably required diagnosing and resolving multiple hardware roadblocks before validating the final data stream:
+    </p>
+    <ul>
+      <li><strong>Defective Power Supply Module (Roadblock &amp; Workaround):</strong> Early tests stalled when the breadboard power supply module failed to power up. By removing the module for an isolated "in-air" test and confirming the 9V battery and snap clip worked independently, I ruled out a breadboard short and confirmed the module itself was dead. I bypassed it by routing 9V from the Mega's barrel jack through to a dedicated top power rail while keeping all logic and sensor connections strictly on the 5V bottom rail with a shared common ground.</li>
+      <li><strong>Parasitic Powering (Roadblock &amp; Fix):</strong> After rewiring, the motor unexpectedly ran when only USB power was connected. Removing the digital signal wires (Pins 2, 7, and 8) proved that when the 9V rail was unpowered, the L293D was drawing current backward through the Mega's I/O pins. I resolved this operationally with a strict dual-power rule (9V connected whenever USB is active) and hardware-gated motor execution with the Pin 4 kill switch.</li>
+      <li><strong>Validated Thermal Degradation Capture (Success):</strong> After resolving Serial Plotter COM port contention and confirming all rail connections, the bench hit its target outcome. Letting the motor spin freely produced a steady baseline on the Serial Plotter, and pinching the motor shaft for 15&ndash;20 seconds to simulate a seized bearing produced a clear, repeatable upward temperature spike followed by a cooling curve upon release.</li>
+    </ul>
+
+    <h3>ECE Skills Gained</h3>
+    <ul>
+      <li><strong>Power Rail Architecture &amp; Isolation:</strong> Separating a 9V actuator supply from a 5V logic/ADC reference rail over a common ground while protecting logic pins (such as L293D Pin 16) from overvoltage.</li>
+      <li><strong>Systematic Hardware Debugging:</strong> Applying step-by-step fault isolation—including in-air PSU testing, direct rail motor bypasses, and signal-line decoupling—to pinpoint root causes like dead modules and parasitic current paths.</li>
+      <li><strong>Analog Sensing &amp; Motor Interfacing:</strong> Building a 10k&Omega; thermistor voltage divider, interpreting raw 10-bit ADC output, and controlling inductive loads through an H-bridge driver with PWM.</li>
+      <li><strong>Embedded C++ &amp; Telemetry:</strong> Writing deterministic loop timing, configuring safety interlocks, and formatting 9600-baud Serial streams for live plotting.</li>
+    </ul>
+
+    <h3>Final Thoughts &amp; What's Next</h3>
+    <p>My experience with the project was generally positive and it helped me develop the ECE skill of low-level microcontroller work through arduino. This project made me more interested in getting into even lower level items than the C++ work I did through the Computer Hardware and Emerging Architectures thread. Moving forward, the next step is connecting this validated Arduino Serial stream to a Python data pipeline to log runs and test automated failure-prediction models against live hardware degradation.
+    </p>
   </div>
 </section>
--->
+
 
 <section id="riscv">
   <div class="container grid-2" style="align-items:center">
